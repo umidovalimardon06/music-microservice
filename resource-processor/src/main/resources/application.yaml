@@ -1,8 +1,19 @@
 spring:
   application:
     name: resource-processor
+
   main:
     web-application-type: none
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: app
+    password: app
+    listener:
+      simple:
+        prefetch: 1
+        default-requeue-rejected: false
 
 clients:
   resource:
