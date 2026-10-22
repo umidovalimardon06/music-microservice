@@ -2,6 +2,7 @@ package uz.resourceservice.application;
 
 import java.util.UUID;
 import org.springframework.stereotype.Service;
+import uz.resourceservice.application.port.ResourceEventPublisher;
 import uz.resourceservice.domain.AudioResource;
 import uz.resourceservice.application.port.AudioStorage;
 import uz.resourceservice.domain.AudioResourceRepository;
@@ -11,16 +12,19 @@ import uz.resourceservice.application.exception.AudioNotFoundException;
 
 @Service
 public class AudioService {
-    private final AudioResourceRepository repository;
-    private final AudioStorage storage;
     private final String bucket;
+    private final AudioStorage storage;
+    private final AudioResourceRepository repository;
+    private final ResourceEventPublisher eventPublisher;
 
     public AudioService(
             AudioResourceRepository repository,
             AudioStorage storage,
+            ResourceEventPublisher eventPublisher,
             @Value("${storage.s3.bucket}") String bucket) {
         this.repository = repository;
         this.storage = storage;
+        this.eventPublisher = eventPublisher;
         this.bucket = bucket;
     }
 
@@ -33,7 +37,9 @@ public class AudioService {
                 audio.length
         );
         storage.upload(bucket,objectKey,audio);
-        return repository.save(resource);
+        AudioResource savedResource = repository.save(resource);
+        eventPublisher.publishUploaded(savedResource.getId());
+        return savedResource;
     }
 
     public byte[] download(Long id) {
