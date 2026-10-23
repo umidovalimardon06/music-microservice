@@ -25,15 +25,22 @@ public class JpaSongRepositoryAdapter implements SongRepository {
     }
 
     @Override
+    @Transactional
     public Song save(Song song) {
         SongJpaEntity entity = mapper.toEntity(song);
-        SongJpaEntity savedEntity = repository.save(entity);
+        SongJpaEntity savedEntity = repository.saveAndFlush(entity);
         return mapper.toDomain(savedEntity);
     }
 
     @Override
     public Optional<Song> findById(Long id) {
         return repository.findById(id).map(mapper::toDomain);
+    }
+
+    @Override
+    public Optional<Song> findByResourceId(int resourceId) {
+        return repository.findByResourceId(resourceId)
+                .map(mapper::toDomain);
     }
 
     @Override

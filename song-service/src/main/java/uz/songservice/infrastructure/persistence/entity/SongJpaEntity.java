@@ -13,6 +13,7 @@ public class SongJpaEntity {
     private String artist;
     private String album;
     private String length;
+    @Column(name = "resource_id", nullable = false, unique = true)
     private int resourceId;
     private int releaseYear;
 
