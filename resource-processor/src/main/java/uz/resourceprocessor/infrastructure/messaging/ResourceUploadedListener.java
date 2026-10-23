@@ -26,7 +26,7 @@ public class ResourceUploadedListener {
                 message.getBody(),
                 ResourceUploadedMessage.class
         );
-        processingService.process(event.resourceId());
-        System.out.println("Resource processed: " + event.resourceId());
+        Long songId = processingService.process(event.resourceId());
+        System.out.println("Resource processed: " + songId);
     }
 }
