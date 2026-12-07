@@ -11,6 +11,8 @@ public class AudioResourceEntity {
     private String bucket;
     private String objectKey;
     private Long sizeBytes;
+    @Column(unique = true)
+    private String contentHash;
 
     public AudioResourceEntity() {
     }
@@ -45,5 +47,13 @@ public class AudioResourceEntity {
 
     public void setSizeBytes(Long sizeBytes) {
         this.sizeBytes = sizeBytes;
+    }
+
+    public String getContentHash() {
+        return contentHash;
+    }
+
+    public void setContentHash(String contentHash) {
+        this.contentHash = contentHash;
     }
 }

@@ -36,4 +36,9 @@ public class JpaAudioResourceRepositoryAdapter implements AudioResourceRepositor
     public void deleteById(Long id) {
         repository.deleteById(id);
     }
+
+    @Override
+    public Optional<AudioResource> findByContentHash(String contentHash) {
+        return repository.findByContentHash(contentHash).map(mapper::toDomain);
+    }
 }

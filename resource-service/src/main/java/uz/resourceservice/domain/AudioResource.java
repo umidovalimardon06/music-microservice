@@ -5,20 +5,22 @@ public class AudioResource {
     private String bucket;
     private String objectKey;
     private Long sizeBytes;
+    private String contentHash;
 
-    private AudioResource(Long id, String bucket, String objectKey, Long sizeBytes) {
+    private AudioResource(Long id, String bucket, String objectKey, Long sizeBytes, String contentHash) {
         this.id = id;
         this.bucket = bucket;
         this.objectKey = objectKey;
         this.sizeBytes = sizeBytes;
+        this.contentHash = contentHash;
     }
 
-    public static AudioResource createAudioResource(String bucket, String objectKey, long sizeBytes) {
-        return new AudioResource(null, bucket, objectKey, sizeBytes);
+    public static AudioResource createAudioResource(String bucket, String objectKey, long sizeBytes, String contentHash) {
+        return new AudioResource(null, bucket, objectKey, sizeBytes, contentHash);
     }
 
-    public static AudioResource recreateAudioResource(Long id, String bucket, String objectKey, Long sizeBytes) {
-        return new AudioResource(id, bucket, objectKey, sizeBytes);
+    public static AudioResource recreateAudioResource(Long id, String bucket, String objectKey, Long sizeBytes, String contentHash) {
+        return new AudioResource(id, bucket, objectKey, sizeBytes, contentHash);
     }
 
     public Long getId() {
@@ -52,4 +54,9 @@ public class AudioResource {
     public void setSizeBytes(Long sizeBytes) {
         this.sizeBytes = sizeBytes;
     }
+
+    public String getContentHash() {
+        return contentHash;
+    }
+
 }

@@ -10,7 +10,7 @@ import org.springframework.amqp.core.MessageBuilder;
 import org.springframework.amqp.core.MessageProperties;
 import org.springframework.amqp.core.MessageDeliveryMode;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
-import uz.resourceservice.application.port.ResourceMsgPublisher;
+import uz.resourceservice.application.port.out.ResourceMsgPublisher;
 
 @Component
 public class RabbitResourceMsgPublisher implements ResourceMsgPublisher {

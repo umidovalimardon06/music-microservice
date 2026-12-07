@@ -3,7 +3,7 @@ package uz.resourceservice.infrasructure.s3.adapter;
 import org.springframework.stereotype.Component;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.core.sync.RequestBody;
-import uz.resourceservice.application.port.AudioStorage;
+import uz.resourceservice.application.port.out.AudioStorage;
 import software.amazon.awssdk.services.s3.model.GetObjectRequest;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
