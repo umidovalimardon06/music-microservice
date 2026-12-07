@@ -1,12 +1,13 @@
 package uz.resourceservice.application;
 
 import java.util.UUID;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
-import uz.resourceservice.application.port.ResourceEventPublisher;
 import uz.resourceservice.domain.AudioResource;
 import uz.resourceservice.application.port.AudioStorage;
 import uz.resourceservice.domain.AudioResourceRepository;
 import org.springframework.beans.factory.annotation.Value;
+import uz.resourceservice.application.port.ResourceMsgPublisher;
 import uz.resourceservice.application.exception.EmptyAudioException;
 import uz.resourceservice.application.exception.AudioNotFoundException;
 
@@ -14,31 +15,28 @@ import uz.resourceservice.application.exception.AudioNotFoundException;
 public class AudioService {
     private final String bucket;
     private final AudioStorage storage;
+    private final ResourceMsgPublisher msgPublisher;
     private final AudioResourceRepository repository;
-    private final ResourceEventPublisher eventPublisher;
 
     public AudioService(
             AudioResourceRepository repository,
             AudioStorage storage,
-            ResourceEventPublisher eventPublisher,
+            ResourceMsgPublisher msgPublisher,
             @Value("${storage.s3.bucket}") String bucket) {
         this.repository = repository;
         this.storage = storage;
-        this.eventPublisher = eventPublisher;
+        this.msgPublisher = msgPublisher;
         this.bucket = bucket;
     }
 
     public AudioResource upload(byte[] audio) {
         if (audio == null || audio.length == 0) throw new EmptyAudioException("Audio must not be empty");
-        String objectKey = "resources/" + UUID.randomUUID() + ".mp3";
-        AudioResource resource = AudioResource.create(
-                bucket,
-                objectKey,
-                audio.length
-        );
+        String objectKey = constructObjectKey();
         storage.upload(bucket,objectKey,audio);
-        AudioResource savedResource = repository.save(resource);
-        eventPublisher.publishUploaded(savedResource.getId());
+
+        AudioResource resourceObject = AudioResource.createAudioResource(bucket, objectKey, audio.length);
+        AudioResource savedResource = repository.save(resourceObject);
+        msgPublisher.publishUploadedResourceId(savedResource.getId());
         return savedResource;
     }
 
@@ -54,5 +52,9 @@ public class AudioService {
         storage.delete(resource.getBucket(), resource.getObjectKey());
         repository.deleteById(id);
         return id.intValue();
+    }
+
+    private static @NonNull String constructObjectKey() {
+        return "resources/" + UUID.randomUUID() + ".mp3";
     }
 }

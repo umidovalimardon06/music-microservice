@@ -16,7 +16,7 @@ public class AudioResourcePersistenceMapper {
     }
 
     public AudioResource toDomain(AudioResourceEntity entity) {
-        return AudioResource.recreate(
+        return AudioResource.recreateAudioResource(
                 entity.getId(),
                 entity.getBucket(),
                 entity.getObjectKey(),

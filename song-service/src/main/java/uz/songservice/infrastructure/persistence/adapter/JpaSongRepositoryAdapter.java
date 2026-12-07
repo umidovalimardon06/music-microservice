@@ -29,6 +29,7 @@ public class JpaSongRepositoryAdapter implements SongRepository {
     public Song save(Song song) {
         SongJpaEntity entity = mapper.toEntity(song);
         SongJpaEntity savedEntity = repository.saveAndFlush(entity);
+
         return mapper.toDomain(savedEntity);
     }
 

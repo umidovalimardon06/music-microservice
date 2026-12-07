@@ -13,11 +13,11 @@ public class AudioResource {
         this.sizeBytes = sizeBytes;
     }
 
-    public static AudioResource create(String bucket, String objectKey, long sizeBytes) {
+    public static AudioResource createAudioResource(String bucket, String objectKey, long sizeBytes) {
         return new AudioResource(null, bucket, objectKey, sizeBytes);
     }
 
-    public static AudioResource recreate(Long id, String bucket, String objectKey, Long sizeBytes) {
+    public static AudioResource recreateAudioResource(Long id, String bucket, String objectKey, Long sizeBytes) {
         return new AudioResource(id, bucket, objectKey, sizeBytes);
     }
 

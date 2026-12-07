@@ -7,26 +7,23 @@ import tools.jackson.databind.json.JsonMapper;
 import org.springframework.stereotype.Component;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import uz.resourceprocessor.application.ResourceProcessingService;
+import uz.resourceprocessor.infrastructure.messaging.dto.ResourceUploaded;
 
 @Component
 public class ResourceUploadedListener {
-    private final JsonMapper jsonMapper;
-    private final ResourceProcessingService processingService;
+    private final JsonMapper mapper;
+    private final ResourceProcessingService prcService;
     private final Logger log = LoggerFactory.getLogger(ResourceUploadedListener.class);
 
-    public ResourceUploadedListener(ResourceProcessingService processingService,
-                                    JsonMapper jsonMapper) {
-        this.processingService = processingService;
-        this.jsonMapper = jsonMapper;
+    public ResourceUploadedListener(ResourceProcessingService prcService, JsonMapper mapper) {
+        this.prcService = prcService;
+        this.mapper = mapper;
     }
 
     @RabbitListener(queues = "resource.uploaded")
     public void onResourceUploaded(Message message) {
-        ResourceUploadedMessage event = jsonMapper.readValue(
-                message.getBody(),
-                ResourceUploadedMessage.class
-        );
-        Long songId = processingService.process(event.resourceId());
-        System.out.println("Resource processed: " + songId);
+        ResourceUploaded msg = mapper.readValue(message.getBody(), ResourceUploaded.class);
+        Long createdSongMetadataId = prcService.process(msg.resourceId());
+        log.info("## Resource processed successfully. Created song metadata ID: {}", createdSongMetadataId);
     }
 }
