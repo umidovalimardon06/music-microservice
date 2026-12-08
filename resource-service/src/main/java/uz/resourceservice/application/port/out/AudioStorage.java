@@ -1,4 +1,4 @@
-package uz.resourceservice.application.port;
+package uz.resourceservice.application.port.out;
 
 public interface AudioStorage {
     void upload(String bucket, String objectKey, byte[] audio);

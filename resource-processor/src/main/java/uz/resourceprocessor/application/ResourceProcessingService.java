@@ -24,11 +24,11 @@ public class ResourceProcessingService {
     public Long process(Long resourceId) {
         byte[] audio = resourceService.download(resourceId);
         AudioMetadata metadata = extractor.extract(audio);
-        applyDefaults(metadata);
+        ifBlankApplyDefaults(metadata);
         return songService.create(resourceId, metadata);
     }
 
-    private void applyDefaults(AudioMetadata metadata) {
+    private void ifBlankApplyDefaults(AudioMetadata metadata) {
         if (isBlank(metadata.getName())) metadata.setName("Unknown title");
         if (isBlank(metadata.getArtist())) metadata.setArtist("Unknown artist");
         if (isBlank(metadata.getAlbum())) metadata.setAlbum("Unknown album");

@@ -12,15 +12,17 @@ public class AudioResourcePersistenceMapper {
         entity.setBucket(resource.getBucket());
         entity.setObjectKey(resource.getObjectKey());
         entity.setSizeBytes(resource.getSizeBytes());
+        entity.setContentHash(resource.getContentHash());
         return entity;
     }
 
     public AudioResource toDomain(AudioResourceEntity entity) {
-        return AudioResource.recreate(
+        return AudioResource.recreateAudioResource(
                 entity.getId(),
                 entity.getBucket(),
                 entity.getObjectKey(),
-                entity.getSizeBytes()
+                entity.getSizeBytes(),
+                entity.getContentHash()
         );
     }
 }

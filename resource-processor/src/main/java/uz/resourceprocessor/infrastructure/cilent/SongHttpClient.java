@@ -13,7 +13,7 @@ import uz.resourceprocessor.infrastructure.cilent.dto.SongCreationResponse;
 public class SongHttpClient implements SongClient {
     private final RestClient client;
 
-    public SongHttpClient(@Qualifier("songRestClient") RestClient client) {
+    public SongHttpClient(@Qualifier("songServiceClient") RestClient client) {
         this.client = client;
     }
 
